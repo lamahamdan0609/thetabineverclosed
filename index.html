@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE TAB I NEVER CLOSED</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="#" id="homeLink">T/NC<span>®</span></a>
+  <div class="top-center"><span class="live-dot"></span><span id="systemStatus">SYSTEM IDLE</span></div>
+  <div class="top-actions">
+    <button id="soundToggle">♫ <span id="soundLabel">SOUND OFF</span></button>
+    <button id="resetButton">RESET ↺</button>
+  </div>
+</header>
+
+<main>
+  <!-- SCENE 1: ENTRY -->
+  <section class="scene scene-entry active" id="entryScene">
+    <div class="entry-grid">
+      <div class="entry-meta mono">
+        <span>EXPERIMENT 001</span>
+        <span>ATTENTION STUDY / 2026</span>
+      </div>
+
+      <div class="entry-main">
+        <p class="eyebrow mono">A SMALL EXPERIMENT IN NOTICING</p>
+        <h1>THE TAB<br><span class="outline">I NEVER</span><br>CLOSED<span class="cursor">_</span></h1>
+
+        <div class="entry-bottom">
+          <p class="entry-copy">
+            A study of open loops, borrowed attention,<br>
+            and the things we meant to come back to.
+          </p>
+          <button class="start-button" id="startButton">
+            ENTER THE NOISE <span>↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="entry-side mono">
+        <span>01 / 05</span>
+        <span class="vertical-note">PLEASE DO NOT EXPECT TO FINISH EVERYTHING.</span>
+        <span class="side-cross">✳</span>
+      </div>
+    </div>
+
+    <div class="entry-footer mono">
+      <span>YOU ARE NOT BEHIND. YOU ARE JUST OPEN IN TOO MANY PLACES.</span>
+      <span>SCROLL IS NOT REQUIRED ↓</span>
+    </div>
+  </section>
+
+  <!-- SCENE 2: DESKTOP -->
+  <section class="scene desktop-scene" id="desktopScene">
+    <div class="desktop-heading">
+      <div>
+        <p class="eyebrow mono">02—04 / THE ATTENTION INTERFACE</p>
+        <h2 id="sceneHeading">Just one more thing.</h2>
+      </div>
+      <div class="desktop-instructions mono">
+        CLICK TO OPEN / DRAG TO MOVE<br>
+        ESC TO PAUSE THE NOISE
+      </div>
+    </div>
+
+    <div class="desktop-shell" id="desktopShell">
+      <div class="desktop-wallpaper">
+        <div class="wallpaper-cross">✳</div>
+        <div class="wallpaper-words">TOO<br>MANY<br>THINGS.</div>
+        <div class="wallpaper-index mono">
+          DESKTOP / 001<br>
+          ATTENTION IS A LIMITED RESOURCE
+        </div>
+      </div>
+
+      <div class="desktop-icons">
+        <button class="desktop-icon" data-open="notes">
+          <span class="file-icon">▤</span>unfinished.txt
+        </button>
+        <button class="desktop-icon" data-open="inbox">
+          <span class="file-icon">✉</span>inbox (37)
+        </button>
+        <button class="desktop-icon" data-open="memory">
+          <span class="file-icon">▧</span>memory.jpg
+        </button>
+        <button class="desktop-icon" data-open="later">
+          <span class="file-icon">◷</span>open_later
+        </button>
+      </div>
+
+      <div class="window-layer" id="windowLayer"></div>
+      <div class="desktop-toast" id="desktopToast"></div>
+
+      <div class="desktop-dock">
+        <button class="dock-item" id="addWindowButton">
+          <span>＋</span> OPEN ANOTHER THOUGHT
+        </button>
+        <div class="dock-right mono">
+          <span id="windowCount">00 WINDOWS</span>
+          <span id="clock">00:00:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="desktop-bottom">
+      <div class="meter-wrap">
+        <span class="mono meter-label">ATTENTION FRAGMENTED</span>
+        <div class="meter"><span id="attentionMeter"></span></div>
+        <span class="mono" id="attentionValue">0%</span>
+      </div>
+      <button class="quiet-button" id="quietButton">
+        I NEED A MOMENT ↗
+      </button>
+    </div>
+  </section>
+
+  <!-- SCENE 3: OVERLOAD -->
+  <section class="scene overload-scene" id="overloadScene">
+    <div class="overload-content">
+      <p class="eyebrow mono">03 / SIGNAL DEGRADATION</p>
+
+      <div class="overload-type">
+        ARE YOU<br>STILL THERE<span>?</span>
+      </div>
+
+      <p class="overload-sub">
+        You opened another tab to escape the last one.
+      </p>
+
+      <div class="overload-stats mono">
+        <span>INPUT DETECTED <b id="inputCount">00</b></span>
+        <span>THOUGHTS OPEN <b id="thoughtCount">00</b></span>
+        <span>FOCUS <b id="focusReadout">100%</b></span>
+      </div>
+
+      <button class="overload-continue" id="overloadContinue">
+        TRY TO GET OUT ↘
+      </button>
+    </div>
+
+    <div class="floating-word word-one">remember</div>
+    <div class="floating-word word-two">reply</div>
+    <div class="floating-word word-three">tomorrow</div>
+    <div class="floating-word word-four">just checking</div>
+  </section>
+
+  <!-- SCENE 4: QUIET -->
+  <section class="scene quiet-scene" id="quietScene">
+    <div class="quiet-orbit">
+      <div class="orbit orbit-a"></div>
+      <div class="orbit orbit-b"></div>
+      <div class="orbit-core">·</div>
+    </div>
+
+    <div class="quiet-copy">
+      <p class="eyebrow mono">04 / DISCONNECTING</p>
+      <h2>Close the<br><em>unimportant.</em></h2>
+
+      <p>
+        There is no prize for keeping every window open.<br>
+        Close what you can. Leave what matters.
+      </p>
+
+      <div class="quiet-window-list" id="quietWindowList"></div>
+
+      <div class="quiet-progress">
+        <div class="quiet-progress-fill" id="quietProgress"></div>
+      </div>
+
+      <span class="mono quiet-count" id="quietCount">0 WINDOWS LEFT</span>
+
+      <button class="finish-button" id="finishButton" disabled>
+        LET THE REST GO ↗
+      </button>
+    </div>
+  </section>
+
+  <!-- SCENE 5: ENDING -->
+  <section class="scene ending-scene" id="endingScene">
+    <div class="ending-top mono">
+      <span>05 / END OF SESSION</span>
+      <span>SESSION SAVED: NOT NECESSARILY</span>
+    </div>
+
+    <div class="ending-center">
+      <div class="ending-symbol">✳</div>
+      <p class="eyebrow mono">A FINAL THOUGHT</p>
+
+      <h2>You came here<br>to do <span>something.</span></h2>
+
+      <p class="ending-question">
+        Do you remember what it was?
+      </p>
+
+      <div class="ending-actions">
+        <button id="rememberButton">I REMEMBER ↗</button>
+        <button id="forgetButton">IT CAN WAIT ↗</button>
+      </div>
+
+      <p class="ending-response mono" id="endingResponse"></p>
+    </div>
+
+    <div class="ending-footer mono">
+      <span>THE TAB I NEVER CLOSED — AN INTERACTIVE STUDY</span>
+      <button id="againButton">START AGAIN ↺</button>
+    </div>
+  </section>
+</main>
+
+<div class="stage-indicator mono" id="stageIndicator">
+  <span class="stage-active">01</span> / 05
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
